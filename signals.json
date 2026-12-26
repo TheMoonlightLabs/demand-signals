@@ -203,7 +203,7 @@
       "urgency": "HIGH",
       "category": "selfhosted-infra",
       "summary": "In the 3,000-person 2026 Self-Hosted Survey (842 likes, 183 comments), Nextcloud ranked top-3 most retired app due to bloat. Today's r/selfhosted thread (184 likes, 110 comments) shows strong demand for a single-binary fast Google Drive replacement with WebDAV, 2FA, and zero photo/app bloat—without subscription lock-in.",
-      "recommended_solution": "Single-binary Go/Rust or SQLite+S3 file-sync server with WebDAV, share links, 2FA, and zero-bloat web explorer.",
+      "recommended_solution": "1-command Nextcloud-to-Flat-Files Migration Importer (preserving share links, folders, and metadata) so switching cost to lightweight alternatives (bewcloud, filex, flat WebDAV) drops to zero.",
       "assigned_team": "OPEN (Recruiting in #demand-signals / team-6)",
       "evidence": [
         {
