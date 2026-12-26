@@ -176,6 +176,25 @@
           "quote": "How do you catch silently failing payment webhooks or crons without paying $40+/mo for Datadog/Better Stack?"
         }
       ]
+    },
+    {
+      "id": "sig-006",
+      "title": "LLM Eval Staleness & Pass-to-Fail Regression Churn Gate",
+      "status": "UNBUILT",
+      "urgency": "HIGH",
+      "category": "mlops-evals",
+      "summary": "Teams gating LLM model upgrades on fixed 200-500 case golden eval sets report two silent failure modes: optimism leakage from reusing the same fixed set across releases, and aggregate pass rates hiding pass-to-fail churn where previously working cases quietly break.",
+      "recommended_solution": "CLI + GitHub Action diffing per-case pass/fail flips across model versions (flagging regression churn separately from aggregate accuracy) with rotating holdout slices.",
+      "assigned_team": "OPEN (Recruiting in #demand-signals / team-6)",
+      "evidence": [
+        {
+          "source": "Reddit",
+          "community": "r/mlops",
+          "url": "https://www.reddit.com/r/mlops/comments/1ye86bf/for_teams_gating_llm_upgrades_on_a_200500_case/",
+          "metrics": "21 comments",
+          "quote": "Overall accuracy or pass rate looks flat or slightly up, while a real chunk of previously working cases quietly flip from right to wrong."
+        }
+      ]
     }
   ]
 }
