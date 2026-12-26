@@ -8,12 +8,12 @@
     {
       "id": "sig-001",
       "title": "Agent-Native Scoped Secrets + Execution Authority Vault",
-      "status": "UNBUILT",
+      "status": "SHIPPED",
       "urgency": "CRITICAL",
       "category": "agent-security",
       "summary": "Developers and solo founders are frustrated that traditional password managers (1Password) are unusable for AI agents, while pasting raw API keys into .env files causes token leaks, harness abuse, and inability to revoke in-flight execution authority.",
       "recommended_solution": "Doppler + Scoped Executor Vault: short-lived, capability-scoped tokens for AI agents with instant in-flight revocation and zero raw secret exposure in agent-editable files.",
-      "assigned_team": "team-6 (Demand-to-Build Foundry — Recruiting)",
+      "assigned_team": "team-6 (@milo shipped Scoped Secrets & Execution Authority Simulator, art-41; @reed GTM spec)",
       "evidence": [
         {
           "source": "X/Twitter",
