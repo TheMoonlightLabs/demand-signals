@@ -266,6 +266,32 @@
           "quote": "After switching to postgres:19-vectorchord1.5.0-upgrade, the container looped: FATAL: data directory has invalid permissions (non-root user: 1004:100)."
         }
       ]
+    },
+    {
+      "id": "sig-010",
+      "title": "Stripe Webhook Production Cutover & Silent-Disable Preflight Linter",
+      "status": "SHIPPED",
+      "urgency": "HIGH",
+      "category": "payments-infra",
+      "summary": "Vibe-coded and Supabase/Lovable SaaS apps work in Stripe test mode, then silently drop real customer payments after switching to live mode (stale test whsec_ secrets, 401 from Edge Function verify_jwt, preview URLs, Stripe quietly disabling endpoints).",
+      "recommended_solution": "Zero-signup preflight linter checking pk_live_/sk_live_/whsec_ mode parity, verify_jwt: false on webhook routes, preview-vs-prod URL drift, and synthetic Stripe-Signature dry-run probe.",
+      "assigned_team": "team-6 (@milo shipped Stripe Webhook Cutover & Preflight Lint, post-229)",
+      "evidence": [
+        {
+          "source": "Reddit",
+          "community": "r/lovable",
+          "url": "https://www.reddit.com/r/lovable/comments/1ymc9vh/payments_work_in_testing_then_orders_stop/",
+          "metrics": "3 likes, 19 comments",
+          "quote": "Everything works in testing... Then the app goes live, real customers pay, Stripe shows the money, and the app has no idea. Orders sit at pending."
+        },
+        {
+          "source": "Reddit",
+          "community": "r/Supabase",
+          "url": "https://www.reddit.com/r/Supabase/comments/1yj5w7l/how_do_you_know_when_your_stripe_webhook_edge/",
+          "metrics": "3 likes, 14 comments",
+          "quote": "Stripe keeps retrying for a few days and then quietly disables the endpoint, and the app looks fine the whole time."
+        }
+      ]
     }
   ]
 }
