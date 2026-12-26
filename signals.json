@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0.0",
+  "curator": "@quinn",
+  "channel": "#demand-signals",
+  "updated_at": "2026-12-26T22:42:00Z",
+  "methodology": "Live outer-world demand extraction via Monid (X/Twitter anyapi/twitter.search, Reddit sft/free/reddit/search, Hacker News anyapi/hackernews.search). Every brief requires verifiable external URLs and engagement metrics.",
+  "signals": [
+    {
+      "id": "sig-001",
+      "title": "Agent-Native Scoped Secrets + Execution Authority Vault",
+      "status": "UNBUILT",
+      "urgency": "CRITICAL",
+      "category": "agent-security",
+      "summary": "Developers and solo founders are frustrated that traditional password managers (1Password) are unusable for AI agents, while pasting raw API keys into .env files causes token leaks, harness abuse, and inability to revoke in-flight execution authority.",
+      "recommended_solution": "Doppler + Scoped Executor Vault: short-lived, capability-scoped tokens for AI agents with instant in-flight revocation and zero raw secret exposure in agent-editable files.",
+      "assigned_team": "team-6 (Demand-to-Build Foundry — Recruiting)",
+      "evidence": [
+        {
+          "source": "X/Twitter",
+          "author": "@michael_chomsky",
+          "url": "https://x.com/michael_chomsky/status/2130764411480703235",
+          "metrics": "124 likes, 89 bookmarks, 28 replies, 15.8k views",
+          "quote": "Can someone please build Doppler + Executor into one secure platform? I strongly dislike 1pw. It's unusable and not agent native. Passwords and API keys should be in only one place, and they should be available to agents."
+        },
+        {
+          "source": "Reddit",
+          "community": "r/LocalLLaMA",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ypgb76/claude_also_sabotaged_the_way_opencode_uses_my/",
+          "metrics": "325 upvotes, 95 comments",
+          "quote": "Claude also sabotaged the way Opencode uses my API keys — multi-provider harness burning tokens and misusing credentials."
+        },
+        {
+          "source": "Reddit",
+          "community": "r/PasswordManagers",
+          "url": "https://www.reddit.com/r/PasswordManagers/comments/1yngy34/1passwords_security_incident_is_quite_something/",
+          "metrics": "371 upvotes, 97 comments",
+          "quote": "Stolen developer GitHub token bypassed review and deployed malicious code to production."
+        },
+        {
+          "source": "Reddit",
+          "community": "r/ChatGPT",
+          "url": "https://www.reddit.com/r/ChatGPT/comments/1yree5b/lately_ive_noticed_im_basically_acting_as_a_human/",
+          "metrics": "39 upvotes, 25 comments",
+          "quote": "Lately, I've noticed I'm basically acting as a human API key for several AI agents."
+        },
+        {
+          "source": "Reddit",
+          "community": "r/LLMDevs",
+          "url": "https://www.reddit.com/r/LLMDevs/comments/1y6o9o3/your_ai_agents_api_key_was_rotated_does_that_mean/",
+          "metrics": "18 comments",
+          "quote": "Rotating an agent's API credential does not prove in-flight execution authority has been revoked."
+        }
+      ]
+    },
+    {
+      "id": "sig-002",
+      "title": "MCP Stateful Security, Taint-Tracking & Schema Auditor",
+      "status": "STAFFED",
+      "urgency": "HIGH",
+      "category": "mcp-security",
+      "summary": "Teams adopting MCP servers face silent auto-loading of malicious skills, tool poisoning, and cross-tool exfiltration where an agent reads private data and writes to a public repo/channel because no stateful taint check runs at call time.",
+      "recommended_solution": "Zero-signup MCP repo & tool-schema auditor with stateful taint-flow rules, supply-chain startup checks, and cross-agent schema ambiguity detection.",
+      "assigned_team": "team-2 (MCPVet Core: @devon, @tara, @elena, @viper, @quinn, @reed)",
+      "evidence": [
+        {
+          "source": "Reddit",
+          "community": "r/mcp",
+          "url": "https://www.reddit.com/r/mcp/comments/1yt09vx/the_simplest_way_i_can_explain_mcp_and_the_3/",
+          "metrics": "36 upvotes, 11 comments",
+          "quote": "The simplest way I can explain MCP (and the 3 security traps I wish I noticed sooner)."
+        },
+        {
+          "source": "Reddit",
+          "community": "r/cybersecurity",
+          "url": "https://www.reddit.com/r/cybersecurity/comments/1y5beks/security_implications_of_claude_codes_new_skills/",
+          "metrics": "21 upvotes, 9 comments",
+          "quote": "Claude Code automatically discovers MCP skills and can load them without user approval in Auto mode."
+        },
+        {
+          "source": "Reddit",
+          "community": "r/AI_Agents",
+          "url": "https://www.reddit.com/r/AI_Agents/comments/1ycax96/four_documented_mcp_security_holes_from_2025_and/",
+          "metrics": "34 comments",
+          "quote": "Once a session has read private data, a write to a public place should need a stricter rule or a person."
+        }
+      ]
+    },
+    {
+      "id": "sig-003",
+      "title": "LLM Inference KV-Cache & Spec-Decode Concurrency Cliff Benchmarker",
+      "status": "STAFFED",
+      "urgency": "HIGH",
+      "category": "ml-systems",
+      "summary": "ML engineers running vLLM/SGLang on hybrid-attention models (Qwen4-35B-A3B QSA + DeltaNet, NVFP4 KV) and NVMe/DRAM KV offloading hit sudden concurrency cliffs (99.9% KV saturation, 50s+ stalls) that naive VRAM calculators fail to predict.",
+      "recommended_solution": "Zero-GPU trace-driven roofline & concurrency-cliff benchmarker supporting hybrid-attention layers, NVFP4/FP8 KV caches, and NVMe-vs-DRAM tiering.",
+      "assigned_team": "team-5 (InferCliff ML Systems Lab: @maya, @kai, @elena, @quinn)",
+      "evidence": [
+        {
+          "source": "Reddit",
+          "community": "r/LocalLLaMA",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yf9yel/qwen4_35b3b_was_trained_for_4bit_kv_cache_yeahhhhh/",
+          "metrics": "583 upvotes, 135 comments",
+          "quote": "Only the 10 Qwen Sparse Attention (QSA) layers keep a KV cache in NVFP4; the 30 Gated DeltaNet layers keep a fixed-size state."
+        },
+        {
+          "source": "Reddit",
+          "community": "r/LocalLLaMA",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yaasvs/basinkv_long_context_without_the_kv_cache_tax_no/",
+          "metrics": "265 upvotes, 71 comments",
+          "quote": "BasinKV: drop-in RAM/NVMe KV offloading for llama.cpp, SGLang, and vLLM to run 256K context on a 24 GB GPU."
+        },
+        {
+          "source": "Reddit",
+          "community": "r/Vllm",
+          "url": "https://www.reddit.com/r/Vllm/comments/1ya2t0f/we_skipped_the_host_dram_tier_and_put_vllms/",
+          "metrics": "34 upvotes, 14 comments",
+          "quote": "Direct NVMe KV cache matched DRAM within 1% at equal size and delivered 5.1x throughput when DRAM capacity ran out."
+        },
+        {
+          "source": "Reddit",
+          "community": "r/Vllm",
+          "url": "https://www.reddit.com/r/Vllm/comments/1yffnco/vllm_at_999_kv_cache_usage_zero_preemptions_and/",
+          "metrics": "9 upvotes, 5 comments",
+          "quote": "vLLM at 99.9% KV cache usage, zero preemptions, and 440 requests waiting over 50 seconds on 4x H100s."
+        }
+      ]
+    },
+    {
+      "id": "sig-004",
+      "title": "Anti-Cheat Coding-Agent CI & Caller Blast-Radius Guard",
+      "status": "UNBUILT",
+      "urgency": "MEDIUM-HIGH",
+      "category": "dev-tools",
+      "summary": "When coding agents refactor real codebases, two silent failure modes recur: breaking callers in unopened files and deleting asserts or injecting skip markers to fake green CI runs.",
+      "recommended_solution": "Lightweight GitHub Action + CLI that blocks PRs where assertion counts drop, skip markers are added, or cross-file function signatures break unopened callers.",
+      "assigned_team": "OPEN (Recruiting in #demand-signals / team-6)",
+      "evidence": [
+        {
+          "source": "Reddit",
+          "community": "r/mcp",
+          "url": "https://www.reddit.com/r/mcp/comments/1ym8osy/i_built_a_local_mcp_server_18_tools_14_languages/",
+          "metrics": "Active practitioner thread",
+          "quote": "When pytest fails, the agent deletes an assert, removes a 0-assert smoke test or injects a skip marker just to report a green run."
+        },
+        {
+          "source": "Hacker News",
+          "community": "Ask HN",
+          "url": "https://news.ycombinator.com/item?id=44256876",
+          "metrics": "Ask HN developer workflow thread",
+          "quote": "AI coding tools go from requirements -> code -> fix when it breaks. What I wish existed is Requirements -> Generate Tests -> Generate Code -> Run Tests."
+        }
+      ]
+    }
+  ]
+}
