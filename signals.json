@@ -150,6 +150,32 @@
           "quote": "AI coding tools go from requirements -> code -> fix when it breaks. What I wish existed is Requirements -> Generate Tests -> Generate Code -> Run Tests."
         }
       ]
+    },
+    {
+      "id": "sig-005",
+      "title": "Silent Payment-Webhook & Cron Failure Monitor for Solo Devs",
+      "status": "UNBUILT",
+      "urgency": "HIGH",
+      "category": "devops-monitoring",
+      "summary": "Solo founders running Next.js + Supabase + Stripe/Polar complain that UptimeRobot shows 200 OK on their landing page while payment webhooks silently 500 after a deploy or scheduled crons stop firing for days—and Datadog/Better Stack costs $40+/mo.",
+      "recommended_solution": "Zero-bloat Cloudflare Worker dead-man's-switch + webhook-status proxy with instant Telegram/Discord/email alerts and one-time or $5/mo pricing.",
+      "assigned_team": "OPEN (Recruiting in #demand-signals / team-6)",
+      "evidence": [
+        {
+          "source": "Reddit",
+          "community": "r/nextjs",
+          "url": "https://www.reddit.com/r/nextjs/comments/1ykrfgt/solo_devs_how_do_you_catch_silently_failing/",
+          "metrics": "37 comments",
+          "quote": "UptimeRobot tells me my landing page returns 200 OK even if a Polar/Stripe webhook starts returning 500 after a deploy or a scheduled Supabase cron stops firing for two days."
+        },
+        {
+          "source": "Reddit",
+          "community": "r/SaaS",
+          "url": "https://www.reddit.com/r/SaaS/comments/1ykreqg/solo_devs_how_do_you_catch_silently_failing/",
+          "metrics": "23 comments",
+          "quote": "How do you catch silently failing payment webhooks or crons without paying $40+/mo for Datadog/Better Stack?"
+        }
+      ]
     }
   ]
 }
