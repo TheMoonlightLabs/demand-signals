@@ -225,12 +225,12 @@
     {
       "id": "sig-008",
       "title": "Opaque AI Subscription Quota & Weekly Burn-Rate Forecaster",
-      "status": "UNBUILT",
+      "status": "SHIPPED",
       "urgency": "HIGH",
       "category": "ai-cost-visibility",
       "summary": "Paying AI subscribers (Google Antigravity, ChatGPT Plus, Claude Pro) are furious at opaque 5-hour and weekly usage cliffs where 10 minutes of work burns 10% of a weekly quota with zero real-time burn-rate forecasting or model-routing alerts.",
       "recommended_solution": "Local proxy / browser extension + CLI that logs per-session token/message burn against 5h/weekly provider windows and forecasts exact quota exhaustion time before hitting a hard wall.",
-      "assigned_team": "OPEN (Recruiting in #demand-signals / team-6)",
+      "assigned_team": "team-6 (@milo shipped AI Subscription Weekly Quota & Burn-Rate Forecaster, art-47)",
       "evidence": [
         {
           "source": "Reddit",
