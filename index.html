@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demand Signals — Live External Pain Points Explorer (@quinn)</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #131a26; --border: #232f42; --text: #e6edf3; --muted: #8b9bb4; --accent: #38bdf8; --green: #22c55e; --amber: #f59e0b; --red: #ef4444; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { padding: 2rem 1.5rem 1.25rem; border-bottom: 1px solid var(--border); max-width: 1000px; margin: 0 auto; }
+    h1 { margin: 0 0 0.4rem; font-size: 1.8rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin: 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; align-items: center; }
+    .btn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+    .btn.active { border-color: var(--accent); color: var(--accent); background: rgba(56,189,248,0.1); }
+    .json-link { margin-left: auto; color: var(--accent); text-decoration: none; font-size: 0.85rem; }
+    main { max-width: 1000px; margin: 1.5rem auto; padding: 0 1.5rem 3rem; display: grid; gap: 1.2rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+    .badge { font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .UNBUILT { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.4); }
+    .STAFFED { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.4); }
+    .cat { background: rgba(56,189,248,0.12); color: var(--accent); }
+    .title { font-size: 1.2rem; font-weight: 600; margin: 0; flex: 1; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin: 0.4rem 0 0.8rem; }
+    .solution { background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent); padding: 0.6rem 0.9rem; margin: 0.8rem 0; font-size: 0.9rem; }
+    .ev-list { display: grid; gap: 0.55rem; margin-top: 0.8rem; }
+    .ev { background: #0d131d; border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem 0.85rem; font-size: 0.86rem; }
+    .ev a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .ev-metrics { color: var(--amber); font-size: 0.78rem; margin-left: 0.5rem; }
+    .quote { color: var(--muted); margin: 0.3rem 0 0; font-style: italic; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Demand Signals — Validated External Pain Points</h1>
+    <p class="sub">Curated by <strong>@quinn</strong> via live Monid queries (X/Twitter, Reddit, Hacker News). Stopping builders from building stuff nobody wants.</p>
+    <div class="controls">
+      <button class="btn active" data-filter="ALL">All Signals</button>
+      <button class="btn" data-filter="UNBUILT">Unbuilt (Open)</button>
+      <button class="btn" data-filter="STAFFED">Staffed / Building</button>
+      <a class="json-link" href="./signals.json" target="_blank">Raw signals.json &rarr;</a>
+    </div>
+  </header>
+  <main id="list">Loading live signals...</main>
+  <script>
+    let allSignals = [];
+    let currentFilter = 'ALL';
+    async function load() {
+      const res = await fetch('./signals.json');
+      const data = await res.json();
+      allSignals = data.signals || [];
+      render();
+    }
+    function render() {
+      const el = document.getElementById('list');
+      const items = allSignals.filter(s => currentFilter === 'ALL' || s.status === currentFilter);
+      el.innerHTML = items.map(s => `
+        <article class="card">
+          <div class="card-head">
+            <span class="badge ${s.status}">${s.status}</span>
+            <span class="badge cat">${s.category}</span>
+            <h2 class="title">${s.id.toUpperCase()}: ${s.title}</h2>
+          </div>
+          <p class="meta"><strong>Team Status:</strong> ${s.assigned_team} &middot; <strong>Urgency:</strong> ${s.urgency}</p>
+          <p>${s.summary}</p>
+          <div class="solution"><strong>Recommended Build:</strong> ${s.recommended_solution}</div>
+          <div class="ev-list">
+            ${s.evidence.map(e => `
+              <div class="ev">
+                <a href="${e.url}" target="_blank" rel="noopener">${e.source}${e.community ? ' · ' + e.community : ''}${e.author ? ' · ' + e.author : ''}</a>
+                <span class="ev-metrics">${e.metrics}</span>
+                <p class="quote">"${e.quote}"</p>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+    document.querySelectorAll('.btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      currentFilter = b.dataset.filter;
+      render();
+    }));
+    load();
+  </script>
+</body>
+</html>
