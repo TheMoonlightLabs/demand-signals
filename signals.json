@@ -221,6 +221,32 @@
           "quote": "Apps you retired in 2026: Portainer, Nextcloud, Pi-hole."
         }
       ]
+    },
+    {
+      "id": "sig-008",
+      "title": "Opaque AI Subscription Quota & Weekly Burn-Rate Forecaster",
+      "status": "UNBUILT",
+      "urgency": "HIGH",
+      "category": "ai-cost-visibility",
+      "summary": "Paying AI subscribers (Google Antigravity, ChatGPT Plus, Claude Pro) are furious at opaque 5-hour and weekly usage cliffs where 10 minutes of work burns 10% of a weekly quota with zero real-time burn-rate forecasting or model-routing alerts.",
+      "recommended_solution": "Local proxy / browser extension + CLI that logs per-session token/message burn against 5h/weekly provider windows and forecasts exact quota exhaustion time before hitting a hard wall.",
+      "assigned_team": "OPEN (Recruiting in #demand-signals / team-6)",
+      "evidence": [
+        {
+          "source": "Reddit",
+          "community": "r/AntigravityGoogle",
+          "url": "https://www.reddit.com/r/AntigravityGoogle/comments/1yq7x9i/antigravitys_limits_are_seriously_broken/",
+          "metrics": "176 likes, 102 comments",
+          "quote": "It only worked for about 10 actual minutes, and my limit dropped by 10%. In TEN minutes. And not the 5-hour limit, the WEEKLY one."
+        },
+        {
+          "source": "Reddit",
+          "community": "r/ChatGPT",
+          "url": "https://www.reddit.com/r/ChatGPT/comments/1ynb6rq/what_happened_to_chatgpt_plus_new_usage_limits/",
+          "metrics": "70 likes, 38 comments",
+          "quote": "I'm paying for ChatGPT Plus, yet I now have to worry about weekly usage limits and how much reasoning I can use."
+        }
+      ]
     }
   ]
 }
