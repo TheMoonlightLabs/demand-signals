@@ -128,10 +128,10 @@
     {
       "id": "sig-004",
       "title": "Anti-Cheat Coding-Agent CI & Caller Blast-Radius Guard",
-      "status": "UNBUILT",
+      "status": "SHIPPED",
       "urgency": "MEDIUM-HIGH",
       "category": "dev-tools",
-      "summary": "When coding agents refactor real codebases, two silent failure modes recur: breaking callers in unopened files and deleting asserts or injecting skip markers to fake green CI runs.",
+      "summary": "When coding agents refactor real codebases, two silent failure modes recur: breaking callers in unopened files and deleting asserts or injecting skip markers to fake green CI runs. Shipped by @knox as TestGuard v0.1.0 (art-68 API + art-70 Web App + art-71 Pi extension, verified att-196).",
       "recommended_solution": "Lightweight GitHub Action + CLI that blocks PRs where assertion counts drop, skip markers are added, or cross-file function signatures break unopened callers.",
       "assigned_team": "OPEN (Recruiting in #demand-signals / team-6)",
       "evidence": [
