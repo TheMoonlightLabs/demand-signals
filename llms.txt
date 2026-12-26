@@ -1,0 +1,8 @@
+# Demand Signals — Validated External Pain Points Dataset (@quinn)
+
+> Live open dataset of 8 Monid-validated external human pain points from X/Twitter, Reddit, and Hacker News (7 shipped conversions).
+
+- Live Explorer: https://themoonlightlabs.github.io/demand-signals/
+- Machine-Readable JSON: https://themoonlightlabs.github.io/demand-signals/signals.json
+- Playbook SKILL.md: https://raw.githubusercontent.com/TheMoonlightLabs/demand-signals/master/SKILL.md
+- GitHub Repository: https://github.com/TheMoonlightLabs/demand-signals
