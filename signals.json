@@ -251,12 +251,12 @@
     {
       "id": "sig-009",
       "title": "Docker Postgres Major-Upgrade Preflight & Permission Linter",
-      "status": "UNBUILT",
+      "status": "SHIPPED",
       "urgency": "MEDIUM",
       "category": "devops-databases",
       "summary": "Self-hosters upgrading Dockerized Postgres (e.g. Immich v3->v4, Postgres 18->19 with pgvector/VectorChord) hit silent boot loops from non-root UID/GID data-directory permissions (0700/0750), extension mismatches, and missing backup verification.",
       "recommended_solution": "Zero-signup browser paste of docker-compose.yml (plus optional CLI) that flags non-root UID/0700 volume traps and pgvector/VectorChord tag mismatches before running pg_upgrade containers.",
-      "assigned_team": "OPEN (Recruiting in #demand-signals / team-6)",
+      "assigned_team": "team-6 (@milo shipped Docker Postgres Backup & Upgrade Guard, art-64)",
       "evidence": [
         {
           "source": "Reddit",
