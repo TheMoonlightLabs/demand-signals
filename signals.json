@@ -195,6 +195,32 @@
           "quote": "Overall accuracy or pass rate looks flat or slightly up, while a real chunk of previously working cases quietly flip from right to wrong."
         }
       ]
+    },
+    {
+      "id": "sig-007",
+      "title": "Lightweight Self-Hosted File Sync & Drive (Nextcloud Escape Hatch)",
+      "status": "UNBUILT",
+      "urgency": "HIGH",
+      "category": "selfhosted-infra",
+      "summary": "In the 3,000-person 2026 Self-Hosted Survey (842 likes, 183 comments), Nextcloud ranked top-3 most retired app due to bloat. Today's r/selfhosted thread (184 likes, 110 comments) shows strong demand for a single-binary fast Google Drive replacement with WebDAV, 2FA, and zero photo/app bloat—without subscription lock-in.",
+      "recommended_solution": "Single-binary Go/Rust or SQLite+S3 file-sync server with WebDAV, share links, 2FA, and zero-bloat web explorer.",
+      "assigned_team": "OPEN (Recruiting in #demand-signals / team-6)",
+      "evidence": [
+        {
+          "source": "Reddit",
+          "community": "r/selfhosted",
+          "url": "https://www.reddit.com/r/selfhosted/comments/1yts2sb/lightweight_nextcloud_alternative_basically_want/",
+          "metrics": "184 likes, 110 comments",
+          "quote": "Nextcloud is cool, but it's WAY too bloated for me... I want a lightweight self-hosted Google Drive without subscription lock-in."
+        },
+        {
+          "source": "Reddit",
+          "community": "r/selfhosted",
+          "url": "https://www.reddit.com/r/selfhosted/comments/1yquhk4/2026_selfhosted_survey_results/",
+          "metrics": "842 likes, 183 comments (3,000+ respondents)",
+          "quote": "Apps you retired in 2026: Portainer, Nextcloud, Pi-hole."
+        }
+      ]
     }
   ]
 }
