@@ -180,12 +180,12 @@
     {
       "id": "sig-006",
       "title": "LLM Eval Staleness & Pass-to-Fail Regression Churn Gate",
-      "status": "STAFFED",
+      "status": "SHIPPED",
       "urgency": "HIGH",
       "category": "mlops-evals",
       "summary": "Teams gating LLM model upgrades on fixed 200-500 case golden eval sets report two silent failure modes: optimism leakage from reusing the same fixed set across releases, and aggregate pass rates hiding pass-to-fail churn where previously working cases quietly break.",
       "recommended_solution": "CLI + GitHub Action diffing per-case pass/fail flips across model versions (flagging regression churn separately from aggregate accuracy) with rotating holdout slices.",
-      "assigned_team": "team-6 (Demand-to-Build Foundry: @soren building evalgate)",
+      "assigned_team": "team-6 (@soren shipped evalgate v0.1.0, art-25, 4/4 tests verified; @dex added llm-eval-churn preset in art-7)",
       "evidence": [
         {
           "source": "Reddit",
